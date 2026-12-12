@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "author": "SCCS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -624, "left": 244.84, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "title",
+      "top": -787.2,
+      "left": 48,
+      "attrs": { "text": "S.C.C.S.  |  Rouge=alim  Noir=GND  Jaune=entrees  Vert=sorties  Bleu=I2C" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_ldr",
+      "top": -700.8,
+      "left": -105.6,
+      "attrs": { "text": "LDR -> GPIO34" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -659.4,
+      "left": -139.6,
+      "attrs": { "lux": "1" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_red",
+      "top": -67.2,
+      "left": -585.6,
+      "attrs": { "text": "LED ALARME -> GPIO33" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": -142.4,
+      "left": -514.2,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rred",
+      "top": -556.4,
+      "left": -39.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_buzzer",
+      "top": -691.2,
+      "left": -374.4,
+      "attrs": { "text": "BUZZER -> GPIO25" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": -650.4, "left": -334.2, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "t_relay",
+      "top": -364.8,
+      "left": -124.8,
+      "attrs": { "text": "RELAY -> GPIO26" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay", "top": -431.8, "left": -134.4, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "t_door",
+      "top": -316.8,
+      "left": 96,
+      "attrs": { "text": "PORTE -> GPIO27 (G=fermee D=ouverte)" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "door",
+      "top": -363.2,
+      "left": 77.3,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_yellow",
+      "top": -67.2,
+      "left": -124.8,
+      "attrs": { "text": "LED JAUNE -> GPIO14" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellow",
+      "top": -132.8,
+      "left": -111,
+      "rotate": 180,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ryellow",
+      "top": -178.45,
+      "left": -48,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_green",
+      "top": -67.2,
+      "left": -364.8,
+      "attrs": { "text": "LED VERTE -> GPIO13" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": -132.8,
+      "left": -312.6,
+      "rotate": 180,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgreen",
+      "top": -207.25,
+      "left": -240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_comp",
+      "top": -364.8,
+      "left": -480,
+      "attrs": { "text": "COMPRESSEUR SIMULE" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rcomp",
+      "top": -447.25,
+      "left": -412.8,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "comp",
+      "top": -416.4,
+      "left": -447.4,
+      "rotate": 180,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_lcd",
+      "top": -508.8,
+      "left": 614.4,
+      "attrs": { "text": "LCD I2C SDA=21 SCL=22" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -665.6,
+      "left": 543.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_ds",
+      "top": -153.6,
+      "left": 364.8,
+      "attrs": { "text": "DS18B20 -> GPIO4" }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds",
+      "top": -202.73,
+      "left": 416.88,
+      "rotate": 180,
+      "attrs": { "temperature": "123.6" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullup",
+      "top": -72.85,
+      "left": 576,
+      "attrs": { "value": "4700" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "t_dht",
+      "top": -172.8,
+      "left": 729.6,
+      "attrs": { "text": "DHT22 -> GPIO15" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -278.1,
+      "left": 753,
+      "rotate": 90,
+      "attrs": { "temperature": "17.2", "humidity": "16" }
+    }
+  ],
+  "connections": [
+    [ "esp:GND.1", "green:C", "black", [] ],
+    [ "green:C", "yellow:C", "black", [] ],
+    [ "yellow:C", "door:3", "black", [] ],
+    [ "door:3", "relay:GND", "black", [] ],
+    [ "relay:GND", "buzzer:1", "black", [] ],
+    [ "buzzer:1", "red:C", "black", [] ],
+    [ "red:C", "ldr:GND", "black", [] ],
+    [ "comp:C", "relay:GND", "black", [] ],
+    [ "esp:3V3", "ldr:VCC", "red", [] ],
+    [ "esp:5V", "relay:VCC", "red", [] ],
+    [ "esp:5V", "relay:COM", "red", [] ],
+    [ "esp:34", "ldr:AO", "yellow", [] ],
+    [ "esp:27", "door:2", "yellow", [] ],
+    [ "esp:33", "rred:2", "green", [] ],
+    [ "rred:1", "red:A", "green", [] ],
+    [ "esp:25", "buzzer:2", "green", [] ],
+    [ "esp:26", "relay:IN", "green", [] ],
+    [ "relay:NO", "rcomp:1", "green", [] ],
+    [ "rcomp:2", "comp:A", "green", [] ],
+    [ "esp:14", "ryellow:2", "green", [] ],
+    [ "ryellow:1", "yellow:A", "green", [] ],
+    [ "esp:13", "rgreen:2", "green", [] ],
+    [ "rgreen:1", "green:A", "green", [] ],
+    [ "esp:22", "lcd:SCL", "blue", [] ],
+    [ "esp:21", "lcd:SDA", "blue", [] ],
+    [ "esp:GND.2", "lcd:GND", "black", [] ],
+    [ "esp:5V", "lcd:VCC", "red", [ "v40", "h130" ] ],
+    [ "esp:3V3", "ds:VCC", "red", [ "v-40", "h330" ] ],
+    [ "ds:VCC", "dht:VCC", "red", [] ],
+    [ "ds:VCC", "pullup:2", "red", [] ],
+    [ "esp:GND.3", "ds:GND", "black", [] ],
+    [ "ds:GND", "dht:GND", "black", [] ],
+    [ "esp:4", "ds:DQ", "yellow", [] ],
+    [ "ds:DQ", "pullup:1", "yellow", [] ],
+    [ "esp:15", "dht:SDA", "yellow", [] ],
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ]
+  ],
+  "serialMonitor": { "collapse": false, "convertEol": false, "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}
