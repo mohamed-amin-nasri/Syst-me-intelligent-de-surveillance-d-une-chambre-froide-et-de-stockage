@@ -1,38 +1,38 @@
-# S.C.C.S. - Smart Cold Chain & Storage Monitoring System
+# S.C.C.S. - Système intelligent de surveillance de la chaîne du froid
 
-PlatformIO project for an ESP32 cold storage monitoring simulation in Wokwi.
+Projet PlatformIO pour simuler avec Wokwi la surveillance d'une chambre froide sur ESP32.
 
 ## Structure
 
-- `include/config.h`: GPIO assignments, thresholds and timing constants.
-- `src/sensors.cpp`: asynchronous DS18B20 conversion, DHT22, debounced door switch and light sensor.
-- `src/controller.cpp`: compressor hysteresis, alarm decisions and system state.
-- `src/alarm.cpp`: simulated compressor relay, LEDs and non-blocking buzzer pattern.
-- `src/display.cpp`: two-line I2C LCD with changed-line updates.
-- `src/logger.cpp` and `include/logger.h`: startup banner and formatted serial status/event logs.
-- `src/main.cpp`: module setup and periodic coordination/logging.
+- `include/config.h` : affectation des GPIO, seuils et constantes de temporisation.
+- `src/sensors.cpp` : conversion asynchrone du DS18B20, lecture du DHT22, stabilisation de l'interrupteur de porte et lecture du capteur de lumière.
+- `src/controller.cpp` : hystérésis du compresseur, décisions d'alarme et états du système.
+- `src/alarm.cpp` : relais simulant le compresseur, voyants et signal sonore non bloquant.
+- `src/display.cpp` : écran LCD I2C deux lignes, mis à jour uniquement lorsque le contenu change.
+- `src/logger.cpp` et `include/logger.h` : bannière de démarrage et journalisation formatée des états et événements sur le port série.
+- `src/main.cpp` : initialisation des modules et coordination périodique.
 
-## Build and simulate
+## Compiler et simuler
 
-Open this directory in VS Code with PlatformIO. Build the `esp32dev` environment, then open the project in Wokwi using `diagram.json` and `wokwi.toml`. The relay represents a simulated compressor only.
+Ouvrez ce dossier dans VS Code avec PlatformIO. Compilez l'environnement `esp32dev`, puis ouvrez le projet dans Wokwi avec `diagram.json` et `wokwi.toml`. Le relais représente uniquement un compresseur simulé.
 
-Door switch wiring uses GPIO27 with `INPUT_PULLUP`: LOW means open. In the Wokwi slide switch, the handle is expected to point right for open and left for closed; confirm this direction in simulation. The door open duration is counted from the debounced opening edge. DS18B20 data uses GPIO4 with a 4.7 kOhm pull-up to 3.3 V.
+L'interrupteur de porte est connecté au GPIO27 configuré en `INPUT_PULLUP` : LOW signifie que la porte est ouverte. Dans le commutateur Wokwi, la poignée est censée pointer vers la droite pour indiquer une porte ouverte et vers la gauche pour une porte fermée ; vérifiez son sens pendant la simulation. La durée d'ouverture est mesurée à partir du front d'ouverture stabilisé. La ligne de données du DS18B20 est connectée au GPIO4 avec une résistance de tirage de 4,7 kΩ vers 3,3 V.
 
-The LDR is read on GPIO34. In the current Wokwi module, a lower ADC reading represents detected light; with the door closed, sustained light raises a non-critical warning that alternates on the LCD and is logged on the serial monitor. The relay's normally-open contact drives a blue LED through a 220 ohm resistor as a visible simulated compressor load. Check in Wokwi that the LED lights only while the compressor relay is on; if its behavior is reversed, use the relay's NC contact.
+La LDR est lue sur le GPIO34. Avec le module Wokwi actuel, une valeur ADC plus faible indique une lumière détectée. Si la porte est fermée et que cette lumière persiste, un avertissement non critique apparaît en alternance sur l'écran LCD et est consigné sur le port série. Le contact normalement ouvert du relais commande une LED bleue au travers d'une résistance de 220 Ω, qui sert de charge simulant le compresseur. Vérifiez dans Wokwi que la LED s'allume uniquement lorsque le relais du compresseur est activé ; si le fonctionnement est inversé, utilisez le contact normalement fermé (NC) du relais.
 
-## Initial test scenarios
+## Scénarios de test initiaux
 
-1. Hold the storage temperature near 4 C with the door closed: NORMAL and compressor off.
-2. Raise storage temperature above 8 C: critical temperature alarm.
-3. Raise above 6 C then lower to 4 C or below: compressor hysteresis.
-4. Open the door for more than 30 seconds: DOOR_OPEN then door timeout alarm.
-5. Close the door and lower temperature below 7 C: alarm clears when other fault causes are absent.
-6. Change temperature, door and light inputs while running: LCD, LEDs and serial output continue updating.
+1. Maintenir la température de stockage près de 4 °C et la porte fermée : état NORMAL et compresseur arrêté.
+2. Augmenter la température de stockage au-dessus de 8 °C : déclenchement de l'alarme de température critique.
+3. Dépasser 6 °C, puis redescendre à 4 °C ou moins : vérifier l'hystérésis du compresseur.
+4. Laisser la porte ouverte plus de 30 secondes : état DOOR_OPEN, puis alarme de dépassement du délai d'ouverture.
+5. Fermer la porte et abaisser la température sous 7 °C : l'alarme s'efface si aucune autre cause de défaut n'est présente.
+6. Modifier la température, la porte et la lumière pendant le fonctionnement : l'écran LCD, les voyants et la sortie série continuent de se mettre à jour.
 
-The six scenarios still need to be run in Wokwi and captured as screenshots for the final report.
+Les six scénarios doivent encore être exécutés dans Wokwi et capturés pour le rapport final.
 
-For the Wokwi Web Editor, run `python tools/export_wokwi.py` and import the files in `wokwi-web/`. The exporter generates a single standalone `sketch.ino` from the modular `src/` and `include/` code, alongside `diagram.json` and `libraries.txt`. Edit the modular source files in the project, then rerun the exporter to update the Web Editor sketch.
+Pour l'éditeur Web Wokwi, lancez `python tools/export_wokwi.py`, puis importez les fichiers du dossier `wokwi-web/`. L'exporteur génère un fichier `sketch.ino` autonome à partir du code modulaire de `src/` et `include/`, ainsi que `diagram.json` et `libraries.txt`. Modifiez les fichiers sources modulaires du projet, puis relancez l'exporteur pour mettre à jour le sketch Web.
 
-## Report and verification
+## Rapport et vérifications
 
-The editable project report is in [`docs/RAPPORT.md`](docs/RAPPORT.md); automated checks and their observed results are in [`docs/TESTS.md`](docs/TESTS.md). The ESP32 build and 15 native controller tests pass. The Wokwi scenarios, screenshots, student/course details, and a public Wokwi link still need to be completed before final submission.
+Les rapports détaillés et les résultats des tests se trouvent dans le dossier local `docs/`, qui est volontairement exclu du dépôt GitHub. La compilation ESP32 et les 15 tests natifs du contrôleur réussissent. Les scénarios Wokwi, les captures d'écran, les informations sur l'étudiant/le cours et un lien public Wokwi restent à compléter avant la remise finale.
